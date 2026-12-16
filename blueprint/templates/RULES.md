@@ -57,6 +57,7 @@ Ubahan kecil (teks, warna, satu baris config): langsung kerjakan lalu cek, tanpa
 - Validasi input dan cek hak akses di server, bukan hanya di form.
 - Policy RLS ditulis sesuai tabel aturan akses di berkas modul. Dilarang policy yang membuka semua baris (`using (true)`) kecuali data itu memang publik dan alasannya tertulis di plan.
 - Cek akses manual: checklist laporan wajib berisi langkah mencoba data yang bukan hak pengguna. Aplikasi dengan login: login dengan akun lain (peran lain atau pengguna lain), pastikan data yang bukan haknya tidak terlihat dan tidak bisa diubah. Aplikasi tanpa login: buka sebagai pengunjung, pastikan hanya aksi yang tertulis di aturan akses yang bisa dilakukan (misalnya hanya melihat, tidak bisa mengubah atau menghapus).
+- Layanan pihak ketiga yang punya mode Sandbox: `.env.local` selalu memakai kunci Sandbox. Kunci Production hanya diisi di Vercel (environment Production) saat modul deploy. Uji dengan uang asli hanya atas izin pengguna.
 - Pesan error untuk pengguna aplikasi tidak membocorkan detail internal.
 - Sebelum deploy: jalankan `npm audit` dan laporkan temuannya.
 - Aksi merusak (hapus data, reset database, force push): cadangan dulu dan konfirmasi pengguna.

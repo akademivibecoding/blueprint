@@ -47,13 +47,13 @@ Setelah disetujui, buat berkas berikut. Template ada di `${CLAUDE_SKILL_DIR}/tem
 
 1. `docs/modules/00-setup-proyek.md`: salin dari `templates/module-00-setup.md`.
 2. `docs/modules/NN-nama-kebab.md` untuk modul 01 sampai sebelum deploy, dari `templates/module.md`. Isi semua bagian dari PRD: tujuan, alur, data, aturan akses (gabungan aturan akses modul dan RLS per data di bagian 5), validasi, catatan khusus, kriteria selesai, dan edge case. Tabel aturan akses memakai nama peran dari PRD, atau satu kolom "Pengunjung" bila tanpa login. Bagian Validasi dan Catatan khusus dihapus bila PRD tidak mengisinya. Jangan menyalin teks `[ ... ]` dari PRD.
-3. Berkas modul deploy (`docs/modules/NN-deploy.md`): salin dari `templates/module-deploy.md`, ganti `NN` dengan nomornya. Langkah deploy dari PRD yang belum ada (misalnya mengubah alamat callback/webhook layanan luar) disisipkan ke "Alur kerja" sebelum langkah buka URL production. Kriteria selesai dari PRD digabung ke "Kriteria selesai" tanpa dobel. Bagian "Catatan dari PRD" hanya untuk sisanya.
+3. Berkas modul deploy (`docs/modules/NN-deploy.md`): salin dari `templates/module-deploy.md`, ganti `NN` dengan nomornya. Langkah deploy dari PRD yang belum ada (misalnya mengubah alamat callback/webhook layanan luar) disisipkan ke "Alur kerja" sebelum langkah buka URL production. Kriteria selesai dari PRD digabung ke "Kriteria selesai" tanpa dobel. Bagian "Catatan dari PRD" hanya untuk sisanya. Langkah pindah ke Production (langkah 6) dipertahankan bila PRD memakai layanan pihak ketiga yang punya mode Sandbox, dengan `<nama layanan>` diganti nama layanannya; transaksi asli (langkah 8) hanya bila ada pembayaran atau transaksi. Yang tidak berlaku dihapus beserta kriteria selesai dan edge case-nya (E3 ikut langkah 6, E4 ikut langkah 8), lalu nomor langkah dan edge case dirapikan.
 4. `RULES.md`: salin dari `templates/RULES.md` apa adanya.
 5. `PROGRESS.md`: dari `templates/PROGRESS.md`. Isi tabel modul dengan semua modul (mulai 00) berstatus "belum". Bagian "Lanjut dari sini": modul berikutnya 00.
 6. `CLAUDE.md`: salin dari `templates/CLAUDE.md` (kecuali sudah ada, lihat Langkah 1).
 7. `.claude/settings.json`: salin dari `templates/settings.json`. Kalau sudah ada, gabungkan isi `permissions.deny` tanpa menghapus aturan lama.
 8. `.gitignore`: pastikan ada baris `.env*` dan `!.env.example`. Tambahkan bila belum ada; jangan hapus baris lain.
-9. `.env.example`: salin dari `templates/env.example`, lalu tambahkan nama variabel untuk tiap layanan pihak ketiga di PRD, tanpa nilai. Kunci yang boleh terbaca di browser diberi awalan `NEXT_PUBLIC_`; kunci rahasia tidak boleh. Nama variabel mengikuti dokumentasi resmi layanan itu; kalau belum pasti, tulis nama sementara dengan komentar `# cek nama di dokumentasi <layanan> saat modulnya dikerjakan`.
+9. `.env.example`: salin dari `templates/env.example`, lalu tambahkan nama variabel untuk tiap layanan pihak ketiga di PRD, tanpa nilai. Kunci yang boleh terbaca di browser diberi awalan `NEXT_PUBLIC_`; kunci rahasia tidak boleh. Nama variabel mengikuti dokumentasi resmi layanan itu; kalau belum pasti, tulis nama sementara dengan komentar `# cek nama di dokumentasi <layanan> saat modulnya dikerjakan`. Layanan yang punya mode Sandbox dan Production: tambahkan juga variabel penentu mode bila dokumentasinya punya, dengan komentar `# .env.local selalu Sandbox; kunci Production hanya diisi di Vercel (environment Production)`.
 10. Folder `docs/reports/` dan `supabase/migrations/` (masing-masing dengan berkas `.gitkeep`), dan folder `design/` bila belum ada.
 
 Jangan membaca atau membuat `.env` maupun `.env.local`.
@@ -73,6 +73,7 @@ Sampaikan ke pengguna, singkat:
 ## Cek sebelum selesai
 - [ ] Semua baris tabel edge case PRD bagian 5 dan semua poin "Yang TIDAK boleh terjadi" muncul sebagai edge case (dengan cara uji) di salah satu berkas modul.
 - [ ] Tiap layanan pihak ketiga di PRD punya nama variabel di `.env.example`, dan kunci rahasia tidak berawalan `NEXT_PUBLIC_`.
+- [ ] Modul deploy berisi langkah pindah ke Production bila PRD memakai layanan dengan mode Sandbox, dan tidak berisi langkah itu bila tidak. Tidak ada `<nama layanan>` yang tersisa.
 - [ ] Tidak ada teks `[ ... ]` yang tersalin ke berkas modul.
 - [ ] Modul 00 setup, modul login ada hanya bila PRD memakai login (sebelum modul yang memakainya), modul terakhir deploy.
 - [ ] `.env*` dan `!.env.example` ada di `.gitignore`; `.env.example` tanpa nilai.

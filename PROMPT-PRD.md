@@ -17,7 +17,7 @@ Buatkan PRD.md untuk web app saya. PRD ini akan dibaca skill /blueprint di Claud
 Next.js (App Router), Supabase (database, login, storage), deploy ke Vercel.
 
 ## Layanan pihak ketiga
-[Tidak ada / sebutkan: nama layanan, dipakai untuk apa, mode/paket. Contoh: Midtrans (sandbox) untuk pembayaran]
+[Tidak ada / sebutkan: nama layanan, dipakai untuk apa, mode/paket. Contoh: Midtrans (Sandbox saat pengembangan, Production saat deploy) untuk pembayaran]
 
 ## Peran dan fitur
 [Kalau aplikasi tidak butuh login, tulis "Tanpa login" lalu daftar fiturnya saja.]
@@ -194,15 +194,18 @@ Isi mengikuti skill /blueprint.
    - [kunci layanan pihak ketiga]
 
    Hanya [kunci publik yang boleh] yang boleh terbaca di browser.
-2. [Ubah alamat callback/webhook layanan luar ke alamat produksi.] [hapus bila tidak ada]
-3. Atur alamat situs produksi di pengaturan login Supabase.
-4. Lakukan uji ujung ke ujung di alamat produksi.
+2. [Ganti kunci layanan pihak ketiga dari Sandbox ke Production, hanya di Vercel. Kunci di komputer sendiri tetap Sandbox.] [hapus bila tidak ada layanan dengan mode Sandbox]
+3. [Ubah alamat callback/webhook layanan luar ke alamat produksi.] [hapus bila tidak ada]
+4. Atur alamat situs produksi di pengaturan login Supabase.
+5. Lakukan uji ujung ke ujung di alamat produksi.
+6. [Lakukan satu transaksi asli bernominal kecil di alamat produksi.] [hapus bila tidak ada pembayaran/transaksi]
 
 **Kriteria selesai:**
 - [ ] Alamat Vercel bisa dibuka, dan [halaman publik] tampil tanpa login.
 - [ ] Alur lengkap berjalan di alamat produksi: [langkah 1, langkah 2, ..., hasil akhir].
 - [ ] Mencari [nama kunci rahasia] di kode sumber halaman (View Source dan DevTools) tidak menemukan apa-apa.
 - [ ] Semua edge case di bagian 5 sudah diuji di alamat produksi dan lolos.
+- [ ] [Satu transaksi asli bernominal kecil sampai status akhir, dan statusnya berubah lewat notifikasi resmi layanan.] [hapus bila tidak ada pembayaran/transaksi]
 
 ## 5. Keamanan dan edge case wajib
 
@@ -278,9 +281,9 @@ Buatkan PRD.md untuk web app saya. PRD ini akan dibaca skill /blueprint di Claud
 Next.js (App Router), Supabase (database, login, storage), deploy ke Vercel.
 
 ## Layanan pihak ketiga
-- Midtrans (mode Sandbox): pembayaran lewat popup Snap (VA bank, QRIS, e-wallet, kartu).
+- Midtrans (Sandbox saat pengembangan, Production saat deploy): pembayaran lewat popup Snap (VA bank, QRIS, e-wallet, kartu).
 - RajaOngkir oleh Komerce (paket Starter, gratis): cari alamat tujuan dan cek ongkir. Kuota 100 cek per hari, tidak ada sandbox.
-Setiap peserta kelas memakai akun Midtrans Sandbox dan RajaOngkir miliknya sendiri.
+Setiap peserta kelas memakai akun Midtrans (Sandbox dan Production) dan RajaOngkir miliknya sendiri.
 
 ## Peran dan fitur
 Pengunjung (tanpa login):
@@ -327,7 +330,7 @@ Satu foto per produk, dikompres di browser (WebP, di bawah 300 KB) sebelum diung
 Katalog dan detail produk yang aktif, termasuk fotonya.
 
 ## Di luar lingkup
-Banyak penjual (marketplace), varian ukuran/warna, banyak foto per produk, lacak resi otomatis, refund otomatis, checkout tanpa login, voucher/diskon, notifikasi email/WA, ulasan, mode produksi Midtrans.
+Banyak penjual (marketplace), varian ukuran/warna, banyak foto per produk, lacak resi otomatis, refund otomatis, checkout tanpa login, voucher/diskon, notifikasi email/WA, ulasan.
 
 ## Referensi tampilan
 Belum ada desain. Utamakan tampilan HP, gaya bersih, harga format Rupiah (Rp89.000), label status berwarna. Area toko boleh dasbor sederhana dengan menu samping.
